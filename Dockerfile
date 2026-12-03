@@ -12,7 +12,8 @@ RUN apt-get update -y \
  && rm -rf /tmp/graal.tar.gz /var/lib/apt/lists/* \
  && useradd -d /home/container -m container
 
-ENV JAVA_HOME=/opt/graalvm PATH=/opt/graalvm/bin:$PATH
+# Без UTF-8 локали Java читает имена файлов как ASCII и не видит файлы с кириллицей (так пропали NPC).
+ENV JAVA_HOME=/opt/graalvm PATH=/opt/graalvm/bin:$PATH LANG=C.UTF-8 LC_ALL=C.UTF-8
 USER container
 ENV USER=container HOME=/home/container
 WORKDIR /home/container
